@@ -9,3 +9,5 @@ add_subdirectory( 101_cgsvmlinkedlist )
 
 add_subdirectory( 200_fgsvmhelloworld )
 add_subdirectory( 201_fgsvmlinkedlist )
+
+add_subdirectory( 999_svmalignment )
