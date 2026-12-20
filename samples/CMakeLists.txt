@@ -52,6 +52,7 @@ function(add_opencl_sample)
     endif()
 endfunction()
 
+add_subdirectory( coopmat )
 add_subdirectory( images )
 add_subdirectory( opengl )
 add_subdirectory( python )
