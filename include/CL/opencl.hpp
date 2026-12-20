@@ -1780,6 +1780,16 @@ CL_HPP_DECLARE_PARAM_TRAITS_(cl_device_info, CL_DEVICE_LOCAL_MEM_BANKS_AMD, cl_u
 CL_HPP_DECLARE_PARAM_TRAITS_(cl_device_info, CL_DEVICE_BOARD_NAME_AMD, string)
 #endif
 
+#ifdef CL_DEVICE_MEMORY_CONTROLS_CAPABILITIES_ARM
+CL_HPP_DECLARE_PARAM_TRAITS_(cl_device_info, CL_DEVICE_MEMORY_CONTROLS_CAPABILITIES_ARM, cl_device_memory_controls_capabilities_arm)
+#endif
+#ifdef CL_KERNEL_EXEC_INFO_LOCAL_MEMORY_BACKING_ARM
+CL_HPP_DECLARE_PARAM_TRAITS_(cl_kernel_exec_info, CL_KERNEL_EXEC_INFO_LOCAL_MEMORY_BACKING_ARM, cl_kernel_exec_info_local_memory_backing_arm)
+#endif
+#ifdef CL_KERNEL_EXEC_INFO_LOCAL_MEMORY_HASHING_ARM
+CL_HPP_DECLARE_PARAM_TRAITS_(cl_kernel_exec_info, CL_KERNEL_EXEC_INFO_LOCAL_MEMORY_HASHING_ARM, cl_bool)
+#endif
+
 #ifdef CL_DEVICE_COMPUTE_UNITS_BITFIELD_ARM
 CL_HPP_DECLARE_PARAM_TRAITS_(cl_device_info, CL_DEVICE_COMPUTE_UNITS_BITFIELD_ARM, cl_ulong)
 #endif
@@ -1790,7 +1800,7 @@ CL_HPP_DECLARE_PARAM_TRAITS_(cl_device_info, CL_DEVICE_JOB_SLOTS_ARM, cl_uint)
 CL_HPP_DECLARE_PARAM_TRAITS_(cl_device_info, CL_DEVICE_SCHEDULING_CONTROLS_CAPABILITIES_ARM, cl_bitfield)
 #endif
 #ifdef CL_DEVICE_SUPPORTED_REGISTER_ALLOCATIONS_ARM
-CL_HPP_DECLARE_PARAM_TRAITS_(cl_device_info, CL_DEVICE_SUPPORTED_REGISTER_ALLOCATIONS_ARM, vector<cl_uint>)
+CL_HPP_DECLARE_PARAM_TRAITS_(cl_device_info, CL_DEVICE_SUPPORTED_REGISTER_ALLOCATIONS_ARM, vector<cl_int>)
 #endif
 #ifdef CL_DEVICE_MAX_WARP_COUNT_ARM
 CL_HPP_DECLARE_PARAM_TRAITS_(cl_device_info, CL_DEVICE_MAX_WARP_COUNT_ARM, cl_uint)
@@ -2596,9 +2606,26 @@ public:
     cl_int getCooperativeMatrixInfo(
         cl_device_cooperative_matrix_info_khr name, T* param) const
     {
+#if 0
+#if CL_HPP_TARGET_OPENCL_VERSION >= 120
+        cl_platform_id platform = nullptr;
+        CL_(clGetDeviceInfo)(object_, CL_DEVICE_PLATFORM, sizeof(platform), &platform, nullptr);
+        CL_HPP_INIT_CL_EXT_FCN_PTR_PLATFORM_(platform, clGetDeviceCooperativeMatrixInfoKHR);
+#endif
+#if CL_HPP_MINIMUM_OPENCL_VERSION < 120
+        CL_HPP_INIT_CL_EXT_FCN_PTR_(clGetDeviceCooperativeMatrixInfoKHR);
+#endif
+        if (pfn_clGetDeviceCooperativeMatrixInfoKHR == nullptr) {
+            return detail::errHandler(
+                CL_INVALID_OPERATION,
+                __GET_DEVICE_COOPERATIVE_MATRIX_INFO_KHR_ERR);
+        }
+#else
+        pfn_clGetDeviceCooperativeMatrixInfoKHR = clGetDeviceCooperativeMatrixInfoKHR;
+#endif
         return detail::errHandler(
-            detail::getInfoWithInput(clGetDeviceCooperativeMatrixInfoKHR,
-                object_, name, param),
+            detail::getInfoWithInput(pfn_clGetDeviceCooperativeMatrixInfoKHR,
+                                     object_, name, param),
             __GET_DEVICE_COOPERATIVE_MATRIX_INFO_KHR_ERR);
     }
 
@@ -2607,8 +2634,25 @@ public:
     cl_int getCooperativeMatrixInfo(
         cl_device_cooperative_matrix_info_khr name, const I& input, T* param) const
     {
+#if 0
+#if CL_HPP_TARGET_OPENCL_VERSION >= 120
+        cl_platform_id platform = nullptr;
+        CL_(clGetDeviceInfo)(object_, CL_DEVICE_PLATFORM, sizeof(platform), &platform, nullptr);
+        CL_HPP_INIT_CL_EXT_FCN_PTR_PLATFORM_(platform, clGetDeviceCooperativeMatrixInfoKHR);
+#endif
+#if CL_HPP_MINIMUM_OPENCL_VERSION < 120
+        CL_HPP_INIT_CL_EXT_FCN_PTR_(clGetDeviceCooperativeMatrixInfoKHR);
+#endif
+        if (pfn_clGetDeviceCooperativeMatrixInfoKHR == nullptr) {
+            return detail::errHandler(
+                CL_INVALID_OPERATION,
+                __GET_DEVICE_COOPERATIVE_MATRIX_INFO_KHR_ERR);
+        }
+#else
+        pfn_clGetDeviceCooperativeMatrixInfoKHR = clGetDeviceCooperativeMatrixInfoKHR;
+#endif
         return detail::errHandler(
-            detail::getInfoWithInput(clGetDeviceCooperativeMatrixInfoKHR,
+            detail::getInfoWithInput(pfn_clGetDeviceCooperativeMatrixInfoKHR,
                 object_, name, input, param),
             __GET_DEVICE_COOPERATIVE_MATRIX_INFO_KHR_ERR);
     }
