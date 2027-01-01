@@ -1,4 +1,4 @@
-# Copyright (c) 2019-2026 Ben Ashbaugh
+# Copyright (c) 2019-2027 Ben Ashbaugh
 #
 # SPDX-License-Identifier: MIT
 
